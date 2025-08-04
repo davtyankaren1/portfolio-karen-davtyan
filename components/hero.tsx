@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react"; // Import useState for handling the loading state
+import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
@@ -15,16 +15,40 @@ import {
 import { motion } from "framer-motion";
 import { useTranslation } from "react-i18next";
 import Image from "next/image";
-import { generatePDFFromHTML } from "@/lib/utils";
 
 export default function Hero() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const [loading, setLoading] = useState(false);
 
-  const handleDownloadCV = async () => {
+  useEffect(() => {
+    const language = localStorage.getItem("i18nextLng");
+    if (!language) {
+      localStorage.setItem("i18nextLng", "ru"); // Set default language to Russian
+      i18n.changeLanguage("ru"); // Change language to Russian
+    }
+  }, [i18n]);
+
+  const handleDownloadCV = () => {
     setLoading(true);
-    await generatePDFFromHTML();
+
+    const language = localStorage.getItem("i18nextLng");
+    const fileName =
+      language === "en" || language?.includes("en")
+        ? "Karen-Davtyan-CV-en.pdf" // English CV
+        : "Karen-Davtyan-CV-rus.pdf"; // Russian CV
+
+    const link = document.createElement("a");
+    link.href = `/${fileName}`; // Use the file name based on the language
+    link.download = fileName;
+    link.click();
+
     setLoading(false);
+  };
+
+  // Handle language change and update localStorage
+  const handleLanguageChange = (lang: string) => {
+    localStorage.setItem("i18nextLng", lang); // Update language in localStorage
+    i18n.changeLanguage(lang); // Change language in i18next
   };
 
   return (
@@ -128,6 +152,23 @@ export default function Hero() {
                 )}
               </Button>
             </motion.div>
+
+            <div className='mt-4'>
+              <div className='flex justify-center lg:justify-start space-x-4'>
+                <Button
+                  onClick={() => handleLanguageChange("ru")}
+                  className='py-2 px-4 rounded-full border-2 border-gray-300 bg-gray-100 text-gray-600 hover:bg-blue-600 hover:text-white transition-all duration-200'
+                >
+                  Русский
+                </Button>
+                <Button
+                  onClick={() => handleLanguageChange("en")}
+                  className='py-2 px-4 rounded-full border-2 border-gray-300 bg-gray-100 text-gray-600 hover:bg-blue-600 hover:text-white transition-all duration-200'
+                >
+                  English
+                </Button>
+              </div>
+            </div>
           </motion.div>
 
           {/* Right Column - About Info */}

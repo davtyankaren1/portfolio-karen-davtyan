@@ -58,6 +58,7 @@ const resources = {
       selfEmployed: "Self-Employed",
       present: "Present",
       remote: "Remote",
+      office: "Office work",
       fullStackDeveloperTitle: "Full Stack Developer",
       frontendDeveloperTitle: "Front-end Developer",
 
@@ -152,7 +153,7 @@ const resources = {
       contact: "Контакты",
 
       // Hero Section
-      fullStackDeveloper: "Frpnt-end Разработчик",
+      fullStackDeveloper: "Front-end Разработчик",
       yearsExperience: "Опыт более 5 лет",
       location: "Нижний Новгород, Россия",
       downloadCV: "Скачать резюме",
@@ -191,12 +192,13 @@ const resources = {
       workExperience: "Опыт работы",
       experienceDescription:
         "Более 5 лет профессионального опыта разработки в различных отраслях",
-      freelanceDeveloper: "Freelance Full Stack разработчик",
+      freelanceDeveloper: "Фриланс Full Stack разработчик",
       selfEmployed: "Самозанятый",
       present: "настоящее время",
       remote: "Удаленно",
+      office: "Работа в офисе",
       fullStackDeveloperTitle: "Full Stack разработчик",
-      frontendDeveloperTitle: "Frontend разработчик",
+      frontendDeveloperTitle: "Front-end разработчик",
 
       // Freelance Experience
       freelanceDesc1:
